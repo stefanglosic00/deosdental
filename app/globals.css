@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+}
+
+body { margin: 0; padding: 0; }
+
+/* Better anchor scrolling with fixed header */
+[id] { scroll-margin-top: 110px; }
+
+/* Better default typography */
+h1,h2,h3 { letter-spacing: -0.02em; }
+
+/* Optional: nicer text selection */
+::selection { background: rgba(200,160,91,0.28); }
+
+/* Project primitives (used across sections) */
+@layer components {
+  .lux-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold;
+    letter-spacing: -0.03em;
+  }
+
+  .lux-subtitle {
+    @apply text-base md:text-lg text-ink/70 leading-relaxed;
+  }
+
+  .lux-container {
+    @apply mx-auto max-w-6xl px-4;
+  }
+
+  .lux-cardW {
+    @apply rounded-xl3 border border-black/10 bg-white shadow-soft;
+  }
+
+  .lux-btn-ghost {
+    @apply lux-btn border border-black/10 bg-white/70 text-ink;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+  }
+  .lux-btn-ghost:hover {
+    border-color: rgba(200,160,91,0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.65),
+      0 14px 34px rgba(0,0,0,0.10);
+    transform: translateY(-1px);
+  }
+  .lux-btn-ghost:active {
+    transform: translateY(0px);
+  }
+
+  .lux-hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,160,91,0.55), transparent);
+  }
+}
+
+/* Utility background textures */
+@layer utilities {
+  .lux-noise {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(224,192,122,0.10), transparent 55%),
+      radial-gradient(circle at 80% 30%, rgba(224,192,122,0.08), transparent 60%),
+      radial-gradient(circle at 35% 85%, rgba(255,255,255,0.05), transparent 45%);
+  }
+
+  .lux-network {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%23111214' stroke-opacity='.10'%3E%3Cpath d='M52 86 L224 48 L312 146 L170 206 Z'/%3E%3Cpath d='M330 88 L502 56 L560 164 L416 214 Z'/%3E%3Cpath d='M636 82 L804 48 L904 140 L742 216 Z'/%3E%3Cpath d='M952 106 L1130 66 L1178 174 L1016 226 Z'/%3E%3Cpath d='M108 356 L286 298 L360 420 L188 462 Z'/%3E%3Cpath d='M430 360 L610 300 L702 420 L520 474 Z'/%3E%3Cpath d='M744 362 L922 300 L1016 418 L836 474 Z'/%3E%3Cpath d='M80 614 L262 556 L338 676 L154 708 Z'/%3E%3Cpath d='M402 610 L586 554 L674 674 L492 710 Z'/%3E%3Cpath d='M724 612 L910 554 L1000 676 L818 710 Z'/%3E%3C/g%3E%3Cg fill='%23C8A05B' fill-opacity='.16'%3E%3Ccircle cx='312' cy='146' r='3'/%3E%3Ccircle cx='560' cy='164' r='3'/%3E%3Ccircle cx='904' cy='140' r='3'/%3E%3Ccircle cx='360' cy='420' r='3'/%3E%3Ccircle cx='702' cy='420' r='3'/%3E%3Ccircle cx='1016' cy='418' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .lux-wave {
+    display: block;
+    width: 100%;
+    height: 64px;
+  }
+
+  .lux-card-glow {
+    @apply rounded-xl3 border border-gold/30 bg-ink2/60 backdrop-blur-xl shadow-softDark;
+    box-shadow:
+      0 28px 80px rgba(0,0,0,0.50),
+      0 0 0 1px rgba(200,160,91,0.10),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lux-card-glow::after {
+    content: "";
+    position: absolute;
+    inset: -60% -60%;
+    background: radial-gradient(circle at 30% 30%, rgba(224,192,122,0.20), transparent 55%);
+    transform: rotate(8deg);
+    pointer-events: none;
+  }
+
+  .lux-kicker {
+    @apply text-[11px] uppercase tracking-[0.28em] text-gold/80;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  /* --- Cards --- */
+  .lux-surface {
+    @apply rounded-xl3 border border-black/10 bg-paper shadow-soft;
+  }
+  .lux-surface-ivory {
+    @apply rounded-xl3 border border-black/10 bg-ivory shadow-soft;
+  }
+  .lux-inset {
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.10),
+      inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+
+  /* --- Inputs --- */
+  .lux-input {
+    @apply w-full rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-sm text-ink outline-none transition;
+  }
+  .lux-input:focus {
+    box-shadow: 0 0 0 4px rgba(200,160,91,0.22);
+    border-color: rgba(200,160,91,0.55);
+    background: rgba(255,255,255,0.9);
+  }
+
+  /* --- Buttons --- */
+  .lux-btn {
+    @apply rounded-xl px-6 py-3 font-semibold transition;
+  }
+
+  .lux-btn-gold {
+    @apply lux-btn text-ink;
+    background-image: linear-gradient(to bottom, #E0C07A, #C8A05B);
+    box-shadow: 0 18px 40px rgba(200,160,91,0.25);
+  }
+  .lux-btn-gold:hover {
+    background-image: linear-gradient(to bottom, #EAD08A, #D2AE63);
+  }
+
+  /* Outline “boutique” button (for non-functional CTAs) */
+  .lux-btn-outline-gold {
+    @apply lux-btn w-full text-center bg-transparent border border-black/15;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+  }
+  .lux-btn-outline-gold:hover {
+    border-color: rgba(200,160,91,0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.55),
+      0 12px 30px rgba(0,0,0,0.10);
+  }
+
+  .lux-btn-black {
+    @apply lux-btn w-full text-paper border border-gold/25;
+    background-image: linear-gradient(to bottom, #111214, #0B0B0D);
+    box-shadow:
+      0 18px 40px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lux-btn-black::after {
+    content: "";
+    position: absolute;
+    inset: -40% -60%;
+    background: radial-gradient(circle at 30% 30%, rgba(224,192,122,0.22), transparent 55%);
+    transform: rotate(8deg);
+    pointer-events: none;
+  }
+
+  .lux-btn-black:hover {
+    box-shadow:
+      0 22px 55px rgba(0,0,0,0.32),
+      0 0 0 4px rgba(200,160,91,0.14),
+      inset 0 1px 0 rgba(255,255,255,0.10);
+    transform: translateY(-1px);
+  }
+
+  .lux-btn-black:active {
+    transform: translateY(0px);
+    box-shadow:
+      0 14px 34px rgba(0,0,0,0.22),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  /* If you want them truly non-clickable, add this class too */
+  .lux-static {
+    @apply pointer-events-none cursor-default;
+  }
+
+  /* --- Small label/kicker --- */
+  .lux-label {
+    @apply text-[11px] uppercase tracking-[0.22em] text-ink/55;
+  }
+
+  /* --- Hairline divider --- */
+  .lux-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,160,91,0.6), transparent);
+  }
+
+  /* Promo Bar */
+  :root {
+    --promo-height: 40px;
+  }
+
+  body {
+    padding-top: calc(var(--promo-height) + env(safe-area-inset-top));
+  }
+
+  .header {
+    position: sticky;
+    top: calc(var(--promo-height) + env(safe-area-inset-top));
+    z-index: 50;
+  }
+
+  .promo-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--promo-height);
+    background: #F2B94B;
+    color: #1F2933;
+    font-weight: 350;
+    z-index: 9999;
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .promo-desktop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: min(1240px, 92vw);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .promo-desktop span a {
+    color: #2F80ED;
+    text-decoration: none;
+  }
+
+  .btn-promo {
+    background: #2F80ED;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 350;
+    font-size: 15px;
+    transition: opacity 0.2s;
+  }
+
+  .btn-promo:hover,
+  .btn-promo:focus {
+    opacity: 0.8;
+  }
+
+  .promo-mobile {
+    display: none;
+    height: 100%;
+    padding: 0 10px;
+  }
+
+  .promo-mobile .promo-left,
+  .promo-mobile .promo-right {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #1F2933;
+  }
+
+  .promo-mobile .promo-right a {
+    color: #2F80ED;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .promo-desktop {
+      display: none;
+    }
+    .promo-mobile {
+      display: flex;
+      justify-content: space-between;
+    }
+    .promo-left {
+      flex-shrink: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .promo-right {
+      flex-shrink: 0;
+    }
+  }
+}
